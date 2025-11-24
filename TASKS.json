@@ -1,0 +1,155 @@
+{
+  "source": "PRD.md",
+  "phases": [
+    {
+      "id": "phase0",
+      "name": "準備",
+      "tasks": [
+        {
+          "id": "p0-t1",
+          "description": "蒐集並確認環境資訊 (MSSQL 版本、伺服器位置、權限) — 已知: 伺服器 192.168.0.43, 使用者 sa, 密碼 sa",
+          "status": "pending"
+        },
+        {
+          "id": "p0-t2",
+          "description": "驗證開發環境可連線至 192.168.0.43 (SSMS / sqlcmd / 驗證網路)",
+          "status": "pending"
+        },
+        {
+          "id": "p0-t3",
+          "description": "決定 API Server 執行環境與部署方式",
+          "status": "pending"
+        },
+        {
+          "id": "p0-t4",
+          "description": "建立專案工作區結構 (frontend/, api-server/)",
+          "status": "pending"
+        },
+        {
+          "id": "p0-t5",
+          "description": "建立環境變數管理機制（.env、樣板檔）",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "phase1",
+      "name": "資料庫設計與初始化",
+      "tasks": [
+        { "id": "p1-t1", "description": "確認既有 MSSQL 資料庫 acc-test 可使用 (帳號 sa)", "status": "pending" },
+        { "id": "p1-t2", "description": "建立 customers 資料表（含索引、觸發器）", "status": "pending" },
+        { "id": "p1-t3", "description": "建立 contacts 資料表（含外鍵、索引、觸發器）", "status": "pending" },
+        { "id": "p1-t4", "description": "驗證欄位型態、預設值與約束", "status": "pending" },
+        { "id": "p1-t5", "description": "準備必要測試資料（可選）", "status": "pending" }
+      ]
+    },
+    {
+      "id": "phase2",
+      "name": "API Server 建置",
+      "sections": [
+        {
+          "name": "專案初始化",
+          "tasks": [
+            { "id": "p2-init-1", "description": "初始化 Node.js + TypeScript 專案 (api-server/)", "status": "completed" },
+            { "id": "p2-init-2", "description": "安裝 express, mssql, cors, dotenv, zod, express-async-errors 等依賴", "status": "completed" },
+            { "id": "p2-init-3", "description": "設定 TypeScript、ts-node、nodemon", "status": "completed" }
+          ]
+        },
+        {
+          "name": "基礎設置",
+          "tasks": [
+            { "id": "p2-base-1", "description": "建立 config/database.ts 並實作 MSSQL 連線池", "status": "completed" },
+            { "id": "p2-base-2", "description": "建立共用錯誤處理/中介層 (middlewares/)", "status": "completed" },
+            { "id": "p2-base-3", "description": "設定 CORS、JSON parser、健康檢查路由", "status": "completed" }
+          ]
+        },
+        {
+          "name": "Domain: Customers",
+          "tasks": [
+            { "id": "p2-cust-1", "description": "Service: customers CRUD 與商業邏輯", "status": "completed" },
+            { "id": "p2-cust-2", "description": "Controller: 參數驗證與錯誤處理", "status": "completed" },
+            { "id": "p2-cust-3", "description": "Routes: /api/customers (列表、單筆、建立、更新、刪除)", "status": "completed" }
+          ]
+        },
+        {
+          "name": "Domain: Contacts",
+          "tasks": [
+            { "id": "p2-cont-1", "description": "Service: 依 customer_id 的 CRUD", "status": "completed" },
+            { "id": "p2-cont-2", "description": "Controller: 參數驗證與錯誤處理", "status": "completed" },
+            { "id": "p2-cont-3", "description": "Routes: /api/customers/:customerId/contacts 與 /api/contacts/:id", "status": "completed" }
+          ]
+        },
+        {
+          "name": "文件與測試",
+          "tasks": [
+            { "id": "p2-doc-1", "description": "撰寫 API 規格 (OpenAPI/README)", "status": "completed" },
+            { "id": "p2-doc-2", "description": "建立整合測試或 Postman/Thunder 集合", "status": "pending" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase3",
+      "name": "前端重構",
+      "sections": [
+        {
+          "name": "環境調整",
+          "tasks": [
+            { "id": "p3-env-1", "description": "移除 Supabase 依賴與相關程式碼", "status": "completed" },
+            { "id": "p3-env-2", "description": "建立 .env，新增 VITE_API_BASE_URL", "status": "completed" },
+            { "id": "p3-env-3", "description": "建立 src/api/ 目錄與 API 客戶端 (client.ts)", "status": "completed" }
+          ]
+        },
+        {
+          "name": "客戶模組",
+          "tasks": [
+            { "id": "p3-cust-1", "description": "實作 src/api/customers.ts (列表/單筆/建立/更新/刪除)", "status": "completed" },
+            { "id": "p3-cust-2", "description": "Index.tsx: 改用新 API、串接 React Query、處理錯誤 UI", "status": "completed" },
+            { "id": "p3-cust-3", "description": "CustomerForm.tsx: 更新型別與提交流程", "status": "completed" }
+          ]
+        },
+        {
+          "name": "聯絡人模組",
+          "tasks": [
+            { "id": "p3-cont-1", "description": "實作 src/api/contacts.ts (getContactsByCustomerId, create, update, delete)", "status": "completed" },
+            { "id": "p3-cont-2", "description": "CustomerDetail.tsx: 改用新 API，維持 UI/匯出功能", "status": "completed" },
+            { "id": "p3-cont-3", "description": "ContactForm.tsx: 更新型別與提交流程", "status": "completed" }
+          ]
+        },
+        {
+          "name": "共用調整",
+          "tasks": [
+            { "id": "p3-shared-1", "description": "更新 Customer/Contact 型別以符合 MSSQL schema", "status": "pending" },
+            { "id": "p3-shared-2", "description": "檢查 React Query 快取 key 與重新整理邏輯", "status": "pending" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phase4",
+      "name": "測試與驗證",
+      "tasks": [
+        { "id": "p4-t1", "description": "後端單元/整合測試 (Service & Routes)", "status": "pending" },
+        { "id": "p4-t2", "description": "前端 e2e 或手動測試 (客戶/聯絡人 CRUD, 匯出功能)", "status": "pending" },
+        { "id": "p4-t3", "description": "API 錯誤處理與邊界案例測試", "status": "pending" },
+        { "id": "p4-t4", "description": "效能與大量資料分頁檢查", "status": "pending" }
+      ]
+    },
+    {
+      "id": "phase5",
+      "name": "文件與交付",
+      "tasks": [
+        { "id": "p5-t1", "description": "更新/新增 README (啟動指令、環境變數、架構圖)", "status": "pending" },
+        { "id": "p5-t2", "description": "提供 API 測試範例 (curl、Postman)", "status": "pending" },
+        { "id": "p5-t3", "description": "整理部署指引（前端 / API Server / MSSQL）", "status": "pending" },
+        { "id": "p5-t4", "description": "最終確認與需求對點", "status": "pending" }
+      ]
+    }
+  ],
+  "meta": {
+    "lastUpdated": "2025-01-15",
+    "dbServer": "192.168.0.43",
+    "dbUser": "sa"
+  }
+}
+
